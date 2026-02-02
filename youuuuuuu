@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4081;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 160px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #ff4081, #ff79a6);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 64, 129, 0.6);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            box-shadow: 0 8px 20px rgba(91, 134, 229, 0.4);
+        }
+        
+        .no-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(91, 134, 229, 0.6);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            opacity: 0.7;
+            font-size: 24px;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .final-message {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(to right, #fff5f7, #ffeef2);
+            border-radius: 16px;
+            border: 2px dashed #ff4081;
+        }
+        
+        .final-message h2 {
+            color: #ff4081;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .hashtags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            color: #ff4081;
+            font-weight: 600;
+        }
+        
+        .mobile-notice {
+            display: none;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #ff4081;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                min-width: 140px;
+                padding: 14px 24px;
+            }
+            
+            .mobile-notice {
+                display: block;
+            }
+        }
+        
+        /* Animation for final celebration */
+        @keyframes celebrate {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .celebrate {
+            animation: celebrate 1s ease;
+        }
+        
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #ff4081;
+            top: -20px;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mobile-notice">
+            <i class="fas fa-heart"></i> Tap the buttons to interact!
+        </div>
+        
+        <!-- Screen 1: Initial Question -->
+        <div class="screen active" id="screen1">
+            <div class="hearts" id="hearts1"></div>
+            <h1>Will you be my Valentine?</h1>
+            <p>bsara7a y3ny ana m3rf4 htwf2y wla la (akeddddd 3aref)! 💖</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="showScreen('screen4')">
+                    <i class="fas fa-heart"></i> aked
+                </button>
+                <button class="btn no-btn" onclick="showScreen('screen2')">
+                    <i class="fas fa-times"></i> la
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen 2: First No Response -->
+        <div class="screen" id="screen2">
+            <div class="hearts" id="hearts2"></div>
+            <h1>Please say yes? 🙏</h1>
+            <p>34ann 5tryyy ya zanzontyy...</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="showScreen('screen4')">
+                    <i class="fas fa-heart"></i> 5las okay
+                </button>
+                <button class="btn no-btn" onclick="showScreen('screen3')">
+                    <i class="fas fa-times"></i> olt la
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen 3: Second No Response -->
+        <div class="screen" id="screen3">
+            <div class="hearts" id="hearts3"></div>
+            <h1>One last time...</h1>
+            <p>dh a5r forsa t5taryy mashyyyy! 😊</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="showScreen('screen4')">
+                    <i class="fas fa-heart"></i> mashy enta hathaddny
+                </button>
+                <button class="btn no-btn" onclick="showScreen('screen5')">
+                    <i class="fas fa-times"></i> la brdo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen 4: Yes Response (Final Celebration) -->
+        <div class="screen" id="screen4">
+            <div class="hearts" id="hearts4"></div>
+            <h1 class="celebrate">allahh! bgd b7bk! 🎉</h1>
+            <p>ana bgd as3d ensan fe el3alam tol lma e7na swa! 💖</p>
+            
+            <div class="final-message">
+                <h2>Happy Valentine's Day ZANZONTYY!</h2>
+                <p>bgd ana b7bk awy ya ruhy enty a8la 7ad fe 7yaty kolaha ana b3sh2k bgd w 3awz nkml tol 3omrna swa isa rbna y5alyky lya ya nor 3eny 72k 3laya 3la ay youm nmty z3lana feh abl kda ana asef ya ruhy ana hfdl gnbk tol 3omry w 3omry mhsebk abdn enty s7bty w meraty w o5ty enty dnyty kolaha w kol valentine w7na swa yarb B7BKKKKKKK 16\2\2025😍😍😍😍😍!</p>
+                <div style="font-size: 4rem; margin: 20px 0;">💝</div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="resetToFirstScreen()">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen 5: Persistent No Response -->
+        <div class="screen" id="screen5">
+            <div class="hearts" id="hearts5"></div>
+            <h1>br7tkkkkk... 😈</h1>
+            <p>ana m4 3awz ra2ek asln enty elvalentine bta3y kda kda!</p>
+            
+            <div class="final-message">
+                <h2>YES ya habyby! 💘</h2>
+                <p>eh dh allah ya youssef enta elvalentine bta3y hwa ana atol asln</p>
+                <div style="font-size: 3rem; margin: 15px 0;">😍💖😘</div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="showScreen('screen4')">
+                    <i class="fas fa-heart"></i> eza kam kda mashy !
+                </button>
+                <button class="btn no-btn" onclick="showScreen('screen2')">
+                    <i class="fas fa-times"></i> aked la brdo
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #ff4081;"></i> for Valentine's Day</p>
+            <div class="hashtags">
+                <span>#Valentine</span>
+                <span>#zanzontyyy</span>
+                <span>#youssef & zeina</span>
+                <span>#16\2\2025</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating hearts for all screens
+        function createHearts(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = 16 + Math.random() * 24;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // Initialize hearts for each screen
+        createHearts('hearts1', 15);
+        createHearts('hearts2', 12);
+        createHearts('hearts3', 10);
+        createHearts('hearts4', 25);
+        createHearts('hearts5', 8);
+        
+        // Show specific screen and hide others
+        function showScreen(screenId) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show requested screen
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+                
+                // If it's the celebration screen, create confetti
+                if (screenId === 'screen4') {
+                    createConfetti();
+                }
+            }
+        }
+        
+        // Create confetti animation for celebration
+        function createConfetti() {
+            const container = document.querySelector('.container');
+            const colors = ['#ff4081', '#36d1dc', '#5b86e5', '#ffc107', '#4caf50'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const width = 5 + Math.random() * 10;
+                const height = 10 + Math.random() * 20;
+                const rotation = Math.random() * 360;
+                const delay = Math.random() * 3;
+                const duration = 1 + Math.random() * 2;
+                
+                confetti.style.backgroundColor = color;
+                confetti.style.left = `${left}%`;
+                confetti.style.width = `${width}px`;
+                confetti.style.height = `${height}px`;
+                confetti.style.transform = `rotate(${rotation}deg)`;
+                confetti.style.animation = `fall ${duration}s ease-in ${delay}s forwards`;
+                
+                // Add animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fall {
+                        0% { top: -20px; opacity: 1; }
+                        100% { top: 100%; opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Reset to first screen
+        function resetToFirstScreen() {
+            showScreen('screen1');
+        }
+        
+        // Make the NO button move away when hovered on first screen
+        document.addEventListener('DOMContentLoaded', function() {
+            const noButtons = document.querySelectorAll('.no-btn');
+            
+            noButtons.forEach(button => {
+                button.addEventListener('mouseover', function() {
+                    // Only apply to first screen's NO button
+                    if (document.getElementById('screen1').classList.contains('active')) {
+                        const x = Math.random() * 80 - 40;
+                        const y = Math.random() * 80 - 40;
+                        this.style.transform = `translate(${x}px, ${y}px)`;
+                    }
+                });
+                
+                button.addEventListener('click', function() {
+                    // Reset position after click
+                    setTimeout(() => {
+                        this.style.transform = 'translate(0, 0)';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

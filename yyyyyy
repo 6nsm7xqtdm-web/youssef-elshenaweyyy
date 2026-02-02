@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My GitHub Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        header {
+            background: #24292e;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h1 {
+            color: #0366d6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 My GitHub Website</h1>
+        <p>Hosted with GitHub Pages</p>
+    </header>
+    
+    <main>
+        <h2>Welcome to My Site</h2>
+        <p>This site is automatically published by GitHub!</p>
+        <p>Update this code anytime - changes go live in 1 minute.</p>
+    </main>
+</body>
+</html>
